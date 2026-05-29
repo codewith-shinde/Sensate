@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensate Spa &amp; Studios — Concept Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1c352a;
+    --deep:#122319;
+    --moss:#3f5d47;
+    --sage:#9cb08a;
+    --clay:#bd6a45;
+    --clay-soft:#d08a68;
+    --cream:#f4efe4;
+    --paper:#faf6ec;
+    --ink:#1a201a;
+    --line:rgba(28,53,42,.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Jost',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    font-weight:300;
+    line-height:1.7;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* grain overlay */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:300}
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+    font-weight:400;color:var(--clay);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 40px;transition:.5s ease;
+  }
+  nav.scrolled{background:rgba(250,246,236,.9);backdrop-filter:blur(12px);padding:14px 40px;border-bottom:1px solid var(--line)}
+  .logo{font-family:'Fraunces',serif;font-size:1.5rem;letter-spacing:.04em;color:var(--cream);transition:.5s}
+  .logo span{color:var(--clay-soft)}
+  nav.scrolled .logo{color:var(--forest)}
+  .nav-links{display:flex;gap:38px;align-items:center}
+  .nav-links a{
+    color:var(--cream);text-decoration:none;font-size:.85rem;letter-spacing:.08em;
+    text-transform:uppercase;opacity:.85;transition:.3s;position:relative;
+  }
+  nav.scrolled .nav-links a{color:var(--forest)}
+  .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--clay);transition:.3s}
+  .nav-links a:not(.btn):hover::after{width:100%}
+  .btn{
+    background:var(--clay);color:var(--cream)!important;padding:11px 26px;border-radius:40px;
+    font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:1!important;
+    transition:.35s;border:1px solid var(--clay);
+  }
+  .btn:hover{background:transparent;color:var(--clay)!important;border-color:var(--clay);transform:translateY(-2px)}
+  nav.scrolled .btn{color:var(--cream)!important}
+  nav.scrolled .btn:hover{color:var(--clay)!important}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;position:relative;display:flex;align-items:center;
+    background:
+      radial-gradient(120% 90% at 80% 10%, rgba(189,106,69,.28), transparent 55%),
+      radial-gradient(140% 120% at 10% 100%, #0e1d14 0%, var(--forest) 45%, #25402f 100%);
+    overflow:hidden;
+  }
+  .leaves{position:absolute;inset:0;pointer-events:none;opacity:.5}
+  .leaves svg{position:absolute}
+  .l1{top:-40px;right:-30px;width:340px;color:#2c4a37;transform:rotate(8deg);animation:sway 9s ease-in-out infinite}
+  .l2{bottom:-60px;left:-50px;width:420px;color:#24412f;transform:rotate(-12deg);animation:sway 11s ease-in-out infinite reverse}
+  .l3{top:30%;left:8%;width:120px;color:#34543f;opacity:.6;animation:sway 7s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(var(--r,0)) translateY(0)}50%{transform:rotate(var(--r,0)) translateY(14px)}}
+  .hero-inner{position:relative;z-index:3;max-width:760px}
+  .hero .eyebrow{display:block;margin-bottom:26px;opacity:0;animation:rise .9s .2s forwards}
+  .hero h1{
+    color:var(--cream);font-size:clamp(2.8rem,7vw,5.4rem);line-height:1.04;letter-spacing:-.01em;
+    margin-bottom:28px;
+  }
+  .hero h1 .it{font-style:italic;color:var(--clay-soft)}
+  .hero h1 span{display:block;opacity:0;animation:rise 1s forwards}
+  .hero h1 span:nth-child(1){animation-delay:.35s}
+  .hero h1 span:nth-child(2){animation-delay:.5s}
+  .hero h1 span:nth-child(3){animation-delay:.65s}
+  .hero p{
+    color:rgba(244,239,228,.8);font-size:1.15rem;max-width:520px;margin-bottom:40px;
+    opacity:0;animation:rise 1s .85s forwards;
+  }
+  .hero-cta{display:flex;gap:18px;flex-wrap:wrap;opacity:0;animation:rise 1s 1s forwards}
+  .ghost{
+    color:var(--cream);text-decoration:none;padding:12px 28px;border:1px solid rgba(244,239,228,.4);
+    border-radius:40px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;transition:.35s;
+  }
+  .ghost:hover{background:rgba(244,239,228,.1);border-color:var(--cream);transform:translateY(-2px)}
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+  .hero .eyebrow,.hero h1 span,.hero p,.hero-cta{transform:translateY(28px)}
+  .scroll-hint{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;
+    color:rgba(244,239,228,.6);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  .scroll-hint::after{content:"";width:1px;height:40px;background:linear-gradient(rgba(244,239,228,.6),transparent);animation:drop 2s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* GARDEN INTRO */
+  .intro{padding:130px 0}
+  .intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}
+  .intro h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.12;color:var(--forest);margin:18px 0 26px}
+  .intro h2 em{font-style:italic;color:var(--clay)}
+  .intro p{color:#41503f;margin-bottom:18px;max-width:480px}
+  .photo{
+    border-radius:6px;min-height:480px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(80% 60% at 70% 20%, rgba(208,138,104,.4), transparent),
+      linear-gradient(160deg,#2c4a37,#1c352a 60%,#14271c);
+    box-shadow:0 40px 80px -40px rgba(18,35,25,.6);
+  }
+  .photo .veins{position:absolute;inset:0;opacity:.5;color:#46664f}
+  .photo .cap{position:absolute;left:24px;bottom:22px;color:rgba(244,239,228,.85);font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem}
+
+  /* JOURNEYS */
+  .journeys{background:var(--forest);color:var(--cream);padding:130px 0;position:relative}
+  .journeys .head{text-align:center;max-width:620px;margin:0 auto 70px}
+  .journeys h2{font-size:clamp(2rem,4vw,3rem);margin:16px 0;color:var(--cream)}
+  .journeys .head p{color:rgba(244,239,228,.7)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{
+    border:1px solid rgba(244,239,228,.16);border-radius:6px;padding:42px 32px;
+    background:rgba(244,239,228,.03);transition:.5s cubic-bezier(.2,.7,.2,1);
+  }
+  .card:hover{transform:translateY(-10px);background:rgba(244,239,228,.07);border-color:rgba(208,138,104,.5)}
+  .card .ic{width:46px;height:46px;color:var(--clay-soft);margin-bottom:24px}
+  .card h3{font-size:1.5rem;color:var(--cream);margin-bottom:12px}
+  .card p{color:rgba(244,239,228,.65);font-size:.95rem}
+
+  /* STAT BAND */
+  .band{padding:90px 0;text-align:center;background:var(--paper)}
+  .band .num{font-family:'Fraunces',serif;font-size:clamp(2.4rem,5vw,3.6rem);color:var(--clay)}
+  .band .row{display:flex;justify-content:center;gap:80px;flex-wrap:wrap}
+  .band .lab{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#5a6b58;margin-top:6px}
+
+  /* TREATMENTS */
+  .treat{padding:120px 0}
+  .treat .top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px;flex-wrap:wrap;gap:20px}
+  .treat h2{font-size:clamp(2rem,4vw,3rem);color:var(--forest)}
+  .tlist{border-top:1px solid var(--line)}
+  .titem{
+    display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;
+    padding:28px 8px;border-bottom:1px solid var(--line);transition:.4s;cursor:default;
+  }
+  .titem:hover{background:#fff;padding-left:24px;padding-right:24px}
+  .titem .n{font-family:'Fraunces',serif;color:var(--clay);font-size:1rem;width:34px}
+  .titem .t{font-family:'Fraunces',serif;font-size:1.5rem;color:var(--forest)}
+  .titem .d{color:#5a6b58;font-size:.92rem;max-width:340px}
+  .titem .pr{font-family:'Fraunces',serif;color:var(--moss);font-size:1.1rem;white-space:nowrap}
+
+  /* CTA / VISIT */
+  .visit{
+    padding:130px 0;color:var(--cream);position:relative;overflow:hidden;
+    background:radial-gradient(120% 100% at 20% 0%, #25402f, var(--deep));
+  }
+  .visit-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center;position:relative;z-index:2}
+  .visit h2{font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.1;color:var(--cream);margin-bottom:24px}
+  .visit h2 em{font-style:italic;color:var(--clay-soft)}
+  .visit p{color:rgba(244,239,228,.75);margin-bottom:34px;max-width:420px}
+  .bigbtn{
+    display:inline-block;background:var(--clay);color:var(--cream);text-decoration:none;
+    padding:16px 40px;border-radius:40px;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;
+    transition:.35s;border:1px solid var(--clay);
+  }
+  .bigbtn:hover{background:transparent;color:var(--clay-soft);transform:translateY(-3px)}
+  .info{border-left:1px solid rgba(244,239,228,.2);padding-left:40px}
+  .info .blk{margin-bottom:26px}
+  .info .k{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--clay-soft);margin-bottom:6px}
+  .info .v{color:var(--cream);font-size:1.05rem}
+  .info .v a{color:var(--cream);text-decoration:none;border-bottom:1px solid transparent;transition:.3s}
+  .info .v a:hover{border-color:var(--clay-soft)}
+
+  footer{background:var(--deep);color:rgba(244,239,228,.5);padding:40px 0;text-align:center;font-size:.82rem;letter-spacing:.05em}
+  footer .logo{font-size:1.3rem;color:var(--cream);margin-bottom:10px;display:inline-block}
+  .concept{
+    position:fixed;bottom:14px;right:14px;z-index:60;background:var(--clay);color:var(--cream);
+    font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:30px;
+    box-shadow:0 8px 24px -8px rgba(0,0,0,.5);opacity:.92;
+  }
+
+  @media(max-width:860px){
+    nav{padding:18px 22px}.nav-links{display:none}
+    .wrap{padding:0 22px}
+    .intro-grid,.visit-grid{grid-template-columns:1fr;gap:44px}
+    .cards{grid-template-columns:1fr}
+    .info{border-left:none;border-top:1px solid rgba(244,239,228,.2);padding-left:0;padding-top:34px}
+    .titem{grid-template-columns:auto 1fr;gap:16px}.titem .pr{grid-column:2;text-align:left}
+    .band .row{gap:44px}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">Sensate<span>.</span></div>
+  <div class="nav-links">
+    <a href="#garden">The Garden</a>
+    <a href="#journeys">Spa Journeys</a>
+    <a href="#treatments">Treatments</a>
+    <a href="#visit">Visit</a>
+    <a href="#visit" class="btn">Book a journey</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="leaves">
+    <svg class="l1" viewBox="0 0 200 200" fill="none"><g stroke="currentColor" stroke-width="2"><path d="M100 190C100 120 60 70 20 50" fill="none"/><path d="M100 160C70 150 50 120 45 95M100 130C75 125 62 105 60 85M100 110C82 108 72 92 72 78" /></g><path d="M100 190C100 120 140 70 180 50" stroke="currentColor" stroke-width="2" fill="none"/><path d="M100 160C130 150 150 120 155 95M100 130C125 125 138 105 140 85" stroke="currentColor" stroke-width="2"/></svg>
+    <svg class="l2" viewBox="0 0 200 200" fill="none"><g stroke="currentColor" stroke-width="2"><path d="M100 10C100 80 140 130 180 150" fill="none"/><path d="M100 40C130 50 150 80 155 105M100 70C125 75 138 95 140 115" /></g></svg>
+    <svg class="l3" viewBox="0 0 120 200" fill="none"><path d="M60 200V20" stroke="currentColor" stroke-width="2"/><ellipse cx="38" cy="60" rx="26" ry="13" transform="rotate(-30 38 60)" stroke="currentColor" stroke-width="2"/><ellipse cx="82" cy="95" rx="26" ry="13" transform="rotate(30 82 95)" stroke="currentColor" stroke-width="2"/><ellipse cx="40" cy="130" rx="24" ry="12" transform="rotate(-28 40 130)" stroke="currentColor" stroke-width="2"/></svg>
+  </div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">A hidden garden spa · Henleaze, Bristol</span>
+    <h1><span>Step out of the city,</span><span>into the <em class="it">secret garden</em>.</span></h1>
+    <p>An outdoor spa, sauna and cold plunge hand-built from reclaimed materials — just three or four quiet journeys a day, for no more than six guests.</p>
+    <div class="hero-cta">
+      <a href="#visit" class="btn">Book a spa journey</a>
+      <a href="#treatments" class="ghost">Explore treatments</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<section class="intro" id="garden">
+  <div class="wrap intro-grid">
+    <div class="reveal">
+      <span class="eyebrow">The Garden</span>
+      <h2>Hand-crafted from <em>80% reclaimed</em> materials, every corner has a story.</h2>
+      <p>Slip through the old temple doors and the noise of the city falls away. Bamboo, ivy, herbs and flowers wrap around a secluded outdoor spa designed entirely around nature, curiosity and calm.</p>
+      <p>From the ancient Japanese acer to the up-cycled benches, Sensate was built slowly and sustainably — a space made to be felt, not rushed.</p>
+    </div>
+    <div class="photo reveal">
+      <svg class="veins" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" fill="none">
+        <path d="M0 480C120 360 80 200 200 80S360 -20 400 40" stroke="currentColor" stroke-width="1.5" opacity=".6"/>
+        <path d="M-20 380C100 320 140 180 260 140S400 80 420 120" stroke="currentColor" stroke-width="1.5" opacity=".4"/>
+        <circle cx="300" cy="120" r="60" stroke="currentColor" stroke-width="1.5" opacity=".3"/>
+      </svg>
+      <span class="cap">Your photography lives here</span>
+    </div>
+  </div>
+</section>
+
+<section class="journeys" id="journeys">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Spa Journeys</span>
+      <h2>Warmth, water &amp; a moment of stillness</h2>
+      <p>A simple ritual: heat the body, cool it, rest, repeat. Move between the sauna, the hot tub and the cold plunge at your own pace.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2c-3 4-3 6 0 8s3 4 0 8"/><path d="M7 6c-2 2.5-2 4 0 6M17 6c2 2.5 2 4 0 6"/></svg>
+        <h3>The Sauna</h3>
+        <p>Slow, enveloping heat in a timber cabin that looks out over the greenery — the heart of every journey.</p>
+      </div>
+      <div class="card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 14c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 2 2"/><path d="M3 18c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 2 2"/><circle cx="12" cy="7" r="3"/></svg>
+        <h3>The Hot Tub</h3>
+        <p>Sink into warm water under open sky, surrounded by bamboo, ivy and the quiet of the garden.</p>
+      </div>
+      <div class="card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3v18M12 3l4 4M12 3 8 7M5 12h14M19 12l-3 3M19 12l-3-3M5 12l3 3M5 12l3-3"/></svg>
+        <h3>The Cold Plunge</h3>
+        <p>For the brave — a bracing dip that leaves you tingling, clear-headed and wide awake.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band reveal">
+  <div class="wrap">
+    <div class="row">
+      <div><div class="num">3–4</div><div class="lab">Journeys a day</div></div>
+      <div><div class="num">6</div><div class="lab">Guests, maximum</div></div>
+      <div><div class="num">100%</div><div class="lab">Privacy, guaranteed</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="treat" id="treatments">
+  <div class="wrap">
+    <div class="top reveal">
+      <div>
+        <span class="eyebrow">Treatments</span>
+        <h2>Restorative therapies</h2>
+      </div>
+      <a href="#visit" class="ghost" style="color:var(--forest);border-color:var(--line)">Enquire to book</a>
+    </div>
+    <div class="tlist reveal">
+      <div class="titem"><span class="n">01</span><span><span class="t">Holistic Massage</span><div class="d">Gentle, full-body massage to ease tension and quieten the mind.</div></span><span class="pr">from £55</span></div>
+      <div class="titem"><span class="n">02</span><span><span class="t">Remedial &amp; Sports Massage</span><div class="d">Deeper, targeted work for tight muscles and recovery.</div></span><span class="pr">from £60</span></div>
+      <div class="titem"><span class="n">03</span><span><span class="t">Myofascial Energetic Release</span><div class="d">Slow, deep strokes with breath-work to release the fascia. 90 minutes.</div></span><span class="pr">from £85</span></div>
+      <div class="titem"><span class="n">04</span><span><span class="t">Reflexology</span><div class="d">Pressure-point therapy to restore balance and deep relaxation.</div></span><span class="pr">from £50</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div class="reveal">
+      <span class="eyebrow">Visit Sensate</span>
+      <h2>Ready to <em>switch off</em> for an afternoon?</h2>
+      <p>Book a spa journey or a treatment, or get in touch about private group bookings, celebrations and gift vouchers.</p>
+      <a href="#" class="bigbtn">Check availability</a>
+    </div>
+    <div class="info reveal">
+      <div class="blk"><div class="k">Find us</div><div class="v">The Garden, 68 Northumbria Drive,<br>Henleaze, Bristol BS9 4HW</div></div>
+      <div class="blk"><div class="k">Call</div><div class="v"><a href="tel:07827268083">07827 268083</a></div></div>
+      <div class="blk"><div class="k">Email</div><div class="v"><a href="mailto:info@sensatespaandstudios.com">info@sensatespaandstudios.com</a></div></div>
+      <div class="blk"><div class="k">Open</div><div class="v">Thursday – Sunday · 9:30am – 6:00pm</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">Sensate<span style="color:var(--clay-soft)">.</span></div>
+    <div>An outdoor garden spa in Henleaze, Bristol · © Sensate Spa &amp; Studios</div>
+  </div>
+</footer>
+
+<div class="concept">Concept redesign</div>
+
+<script>
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
